@@ -1,10 +1,5 @@
 # RegistroVentasNFT
 
-Este repositorio es una copia de `RegistroVentasTokenSPL` que se conserva como
-entrega del Taller 3. Mantiene las integraciones de los Talleres 1 y 2 y agrega
-reconocimientos NFT con Metaplex Core. Puede conservarse configurado con el
-remoto `origin` del proyecto base `mcabanillassalas/RegistroVentasAgent`.
-
 Proyecto educativo de registro de ventas en Solana. Este repositorio reúne los dos proyectos originales del bootcamp:
 
 - **Backend:** programa on-chain en Rust y Anchor. Conserva las cuentas e instrucciones de ventas V1 y añade el modelo V2 de inventario, productos y ventas por cantidad.
@@ -29,28 +24,18 @@ RegistroVentasNFT/
 ├── agent/     # Agente de consulta Devnet, solo lectura (Taller 1)
 ├── token/     # Proyecto de referencia SPL/Token-2022 (Taller 2)
 ├── nft/       # Proyecto de referencia Metaplex Core (Taller 3)
+├── evidencias_taller3/ # capturas de colección, emisión y wallet
+├── evidencias_taller3.md # estado y comprobaciones del Taller 3
 ├── .gitignore
 ├── mejoras-funcionales.md # Diseño y límites de las mejoras funcionales
 ├── flujograma.md # Pasos de despliegue del backend y conexión del frontend
-├── plan-inicial.md # Historial y despliegue del proyecto
-├── plan-taller1.md # Integración del agente del Taller 1
 ├── README.md
-├── CHANGELOG.md # Historial de cambios del proyecto
-├── evidencias_taller1/ # capturas y registro de validación del Taller 1
-├── evidencias_taller2.md # estado y comprobaciones del Taller 2
-├── evidencias_taller3/ # capturas de colección, emisión y wallet
-└── evidencias_taller3.md # estado y comprobaciones del Taller 3
+└── CHANGELOG.md # Historial de cambios del proyecto
 ```
 
 ## Evidencias
 
-En la carpeta **evidencias_taller1** se conservan las capturas de build, deploy,
-registro y conversación del agente, además del archivo
-[agente-interaccion.md](./evidencias_taller1/agente-interaccion.md) con la salida
-de las pruebas y de las consultas realizadas.
-
-Las evidencias del Taller 2 están resumidas en
-[evidencias_taller2.md](./evidencias_taller2.md). Para el Taller 3, la carpeta
+Para el Taller 3, la carpeta
 [evidencias_taller3/](./evidencias_taller3) conserva capturas de la colección
 Core, la emisión de `Reconocimiento 1 compra` y la visualización del NFT en la
 wallet; el estado confirmado y las pruebas pendientes se detallan en
@@ -101,7 +86,6 @@ Consulta las instrucciones específicas de cada parte:
 - [Guía de pruebas del frontend en Devnet](./frontend/docs/PRUEBAS-MANUALES.md)
 - [Agente: instalación, configuración y consultas de solo lectura](./agent/README.md)
 - [Historial de cambios](./CHANGELOG.md)
-- [Evidencias del Taller 2](./evidencias_taller2.md)
 - [Evidencias del Taller 3](./evidencias_taller3.md)
 
 ## Flujo general
