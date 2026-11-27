@@ -25,6 +25,28 @@ Se realizan en Devnet, con una wallet de práctica y el Program ID actual `4WhJ2
 | Registrar CAF01 después de devolverlo | Puede crearse otra vez porque la cuenta anterior se cerró. |
 | Consultar otra autoridad desde la app | Lectura permitida; formularios de escritura deshabilitados. |
 
+## Cashback con Token-2022
+
+Antes de probar, abre la sección **Cashback**, conecta la wallet que será
+autoridad del registro y crea un mint nuevo o pega uno existente. Guarda el
+mint y el porcentaje configurado; el porcentaje vigente se usa también en las
+devoluciones posteriores.
+
+| Caso | Resultado esperado |
+| --- | --- |
+| Crear mint y reserva | Mint visible, dos decimales, metadata, PermanentDelegate y 1,000,000 tokens en la reserva. |
+| Venta de 45 al 5 % con wallet cliente | Una transacción crea/registra la venta y envía 225 unidades base, equivalentes a 2.25 tokens. |
+| Consultar el saldo de la wallet cliente | La consulta no requiere firma y muestra 2.25 tokens si comenzó en cero. |
+| Repetir el mismo cliente/SKU con recompensa | El programa rechaza la venta duplicada y el saldo no cambia. |
+| Devolver la venta indicando el beneficiario | Se cierra la venta y se recuperan como máximo 225 unidades base o el saldo disponible del cliente. |
+| Venta sin wallet de recompensa | Conserva el flujo original y no agrega instrucciones de Token-2022. |
+| Reserva insuficiente | Validación local o de red rechaza la operación; no debe confirmar venta ni movimiento de tokens. |
+
+En Explorer revisa las instrucciones `registrar_venta` o
+`hacer_devolucion`, la ATA idempotente, `TransferChecked` con el programa
+Token-2022, el firmante de la autoridad y el resultado `err: null`. Conserva
+solo direcciones públicas y firmas; no incluyas claves ni frases de recuperación.
+
 El bloqueo visual de otra autoridad no demuestra por sí mismo el control onchain. Para documentarlo, utiliza también el cliente de Playground de los días 1–2 y una cuenta/autoridad que no corresponda; comprueba que las restricciones del programa rechacen el intento.
 
 ## Estados de error que hay que explicar

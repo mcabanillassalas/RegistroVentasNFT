@@ -25,6 +25,26 @@ El diseño reserva espacio para hasta 10 referencias de clientes en Registro y 1
 
 Otros puntos: capacidad fija, contador de cliente calculado a partir del estado (puede haber concurrencia), importe sin moneda ni decimales, sin pagos reales, sin privacidad de datos onchain y sin indexador. `compras` indica ventas activas, no el total histórico de compras; la devolución cierra la cuenta de la venta.
 
+## Alcance del cashback con Token-2022
+
+- El mint usa dos decimales y la interfaz crea una reserva inicial de
+  1,000,000 tokens.
+- El porcentaje y el mint se guardan en `localStorage` asociados a la wallet
+  del negocio; borrar esa configuración no elimina el mint ni sus saldos.
+- La venta y el cashback se intentan en una sola transacción. Si una
+  instrucción falla, los cambios incluidos se revierten.
+- `PermanentDelegate` permite al negocio mover o quemar tokens de cuentas de
+  ese mint sin la firma del cliente. Su facultad no está limitada por una
+  instrucción de devolución ni registra por sí misma una relación
+  venta-beneficiario on-chain.
+- La devolución recupera el menor valor entre el cashback calculado con el
+  porcentaje actual y el saldo disponible del beneficiario.
+- Cambiar el mint o el porcentaje, corregir el monto o no disponer de reservas
+  puede invalidar una prueba y no ajusta automáticamente recompensas ya
+  enviadas.
+- Los tokens de cashback son activos de práctica; no representan SOL,
+  reembolsos garantizados ni valor monetario canjeable en esta aplicación.
+
 ## Qué revisar antes de producción
 
 Añadir y probar en el programa las reglas de negocio y sus errores; revisar límites y aritmética; evaluar crecimiento de cuentas y concurrencia; definir unidades de dinero y privacidad; probar permisos, casos fallidos y consistencia de estado; revisar autoridades de actualización, dependencias y operación del RPC; realizar una revisión de seguridad adecuada al uso.

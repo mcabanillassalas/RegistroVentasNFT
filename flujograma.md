@@ -47,10 +47,10 @@ flowchart TD
 
 ## 2. Publicar el backend actualizado en GitHub
 
-Para el flujo basado en GitHub, este paso va **antes** de importar el proyecto en Solana Playground. Playground importa una copia del repositorio; no ejecuta ni sincroniza automáticamente los archivos locales de `RegistroVentasAgent/`.
+Para el flujo basado en GitHub, este paso va **antes** de importar el proyecto en Solana Playground. Playground importa una copia del repositorio; no ejecuta ni sincroniza automáticamente los archivos locales de `RegistroVentasTokenSPL/`.
 
 1. Identifica el repositorio remoto que vas a importar. Debe ser un proyecto standalone de Anchor compatible con Playground, con los archivos del programa en la raíz esperada por la plataforma.
-2. El monorepo `RegistroVentasAgent/` no debe importarse desde su raíz como si fuera ese proyecto standalone. Además, el enlace del README de `backend/` apunta al repositorio original de clase: **no contiene automáticamente** los cambios locales.
+2. El monorepo `RegistroVentasTokenSPL/` no debe importarse desde su raíz como si fuera ese proyecto standalone. Además, el enlace del README de `backend/` apunta al repositorio original de clase: **no contiene automáticamente** los cambios locales.
 3. En tu repositorio/fork standalone del backend, actualiza el archivo de programa (`src/lib.rs`) con el contenido actual de `backend/src/lib.rs`. Conserva los archivos de configuración requeridos por ese proyecto; no reemplaces su configuración de Anchor sin necesidad.
 4. Antes de publicar, confirma que el código contiene las instrucciones de Inventario V2 y `eliminar_cliente`. Si actualizas, `declare_id!` debe conservar el Program ID existente; si elegiste otro ID, configúralo en el código antes de publicarlo.
 5. Publica esos cambios en GitHub (commit y push). No publiques wallets, keypairs, frases de recuperación ni claves privadas.
@@ -107,7 +107,7 @@ Para el flujo basado en GitHub, este paso va **antes** de importar el proyecto e
 Abre PowerShell en la carpeta del frontend:
 
 ```powershell
-cd D:\DevWayLearn\ProyectoTaller1\RegistroVentasAgent\frontend
+cd D:\DevWayLearn\ProyectoTaller2\RegistroVentasTokenSPL\frontend
 ```
 
 Si el servidor de desarrollo ya está ejecutándose, detenlo con `Ctrl+C` antes de importar el IDL; vuelve a iniciarlo después de regenerar el cliente.

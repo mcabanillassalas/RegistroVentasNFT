@@ -4,7 +4,7 @@
 
 Frontend educativo desarrollado con **TypeScript y React** para interactuar con el programa [Registro de Ventas con PDAs](https://github.com/WayLearnLatam/Registro-Ventas-Solana-PDA) en **Solana Devnet**.
 
-> **Versión de este monorepo:** este frontend conserva el flujo guiado V1 y además integra Inventario V2 (catálogo, stock, ventas por cantidad, ajustes y devoluciones con reposición) y la baja confirmada de clientes sin ventas activas. Está configurado para el Program ID `4WhJ2JE9sAWfhojrb4UYTA72FuEAPoJXkLeoT3mAiArv`, desplegado en Devnet. El [README general](../README.md) explica el antes/después; el [flujograma](../flujograma.md) describe el despliegue y la sincronización de IDL y cliente.
+> **Versión de este monorepo:** este frontend conserva el flujo guiado V1, integra Inventario V2 y la baja confirmada de clientes, y añade la sección Cashback con Token-2022. Está configurado para el Program ID `4WhJ2JE9sAWfhojrb4UYTA72FuEAPoJXkLeoT3mAiArv`, desplegado en Devnet. El [README general](../README.md) explica el alcance integrado; el [flujograma](../flujograma.md) describe el despliegue y la sincronización de IDL y cliente.
 
 Forma parte del **Solana Engineering Track: Advanced** de WayLearn. Aquí conectamos lo aprendido sobre cuentas, instrucciones y PDAs con una aplicación que se utiliza desde el navegador.
 
@@ -20,6 +20,8 @@ Puedes comenzar haciendo **Fork** de este repositorio. Hemos preparado un entorn
 - Registrar ventas, corregir su importe y realizar devoluciones.
 - Administrar productos y existencias en Inventario V2; registrar ventas de varias unidades, ajustar cantidades y devolverlas con reposición del stock.
 - Dar de baja un cliente sin ventas activas, con confirmación; el programa rechaza la operación si existen ventas V1 o V2 pendientes.
+- Crear o reutilizar un mint Token-2022, configurar el porcentaje de cashback y consultar saldos públicos.
+- Registrar una venta con recompensa o devolverla recuperando los tokens disponibles mediante el delegado permanente.
 - Revisar solicitudes de firma, confirmaciones y errores de las transacciones.
 
 El recorrido del proyecto sigue esta relación:
@@ -28,7 +30,7 @@ El recorrido del proyecto sigue esta relación:
 
 Cada entidad tiene su propia cuenta. El frontend deriva sus direcciones y utiliza el cliente generado a partir del IDL para leer datos y construir instrucciones.
 
-> ℹ️ El importe de una venta es un dato del ejercicio: **no cobra ni transfiere SOL o tokens**. La devolución elimina la venta del historial activo y cierra su cuenta; no realiza un reembolso comercial.
+> ℹ️ El importe de una venta es un dato del ejercicio: no cobra ni transfiere SOL. La venta con cashback transfiere tokens de recompensa en la misma transacción. La devolución puede recuperar esos tokens, pero no representa un reembolso de SOL ni una garantía de canje monetario.
 
 ## Antes de comenzar
 
@@ -70,13 +72,12 @@ Abre la aplicación en una pestaña normal del navegador donde tienes instalada 
 
 ## Ejecutar en tu computadora
 
-Si prefieres trabajar en local, utiliza **Node.js `>=22.12.0 <25`** y npm. Clona tu fork o utiliza directamente el repositorio original:
+Si prefieres trabajar en local, utiliza **Node.js `>=22.12.0 <25`** y npm. Desde este proyecto:
 
 ```bash
-git clone https://github.com/WayLearnLatam/Registro-Ventas-Solana-App.git
-cd Registro-Ventas-Solana-App
-npm ci
-npm run cliente
+cd D:\DevWayLearn\ProyectoTaller2\RegistroVentasTokenSPL\frontend
+npm install
+npm run verificar
 npm run dev
 ```
 
@@ -145,6 +146,9 @@ Detén `npm run dev` antes de cambiar de modo y vuelve a iniciarlo al terminar.
 | `src/solana/lecturas.ts` | Lectura de Registro, Cliente y Venta. |
 | `src/solana/pdas.ts` y `seeds.ts` | Derivación de las direcciones de las cuentas. |
 | `src/solana/tx.ts` | Preparación, envío, confirmación y errores de las transacciones. |
+| `src/solana/cashback.ts` | Construye instrucciones puras de mint, ATA, transferencia y recuperación con Token-2022. |
+| `src/solana/lealtad.ts` | Combina las instrucciones del programa con cashback, storage y consultas de saldo. |
+| `src/components/Cashback.tsx` | Interfaz para crear/reutilizar el mint, fijar el porcentaje y consultar saldos. |
 | `src/config/interfaz.ts` | Título y valores iniciales para personalizar la demo. |
 | `idl.json` | IDL utilizado para generar el cliente del programa. |
 | `clients/js/src/generated/` | Código generado con Codama; no se modifica a mano. |
