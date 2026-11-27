@@ -1,5 +1,8 @@
 # RegistroVentasNFT
 
+Este repositorio corresponde al Taller 3, el proyecto es `RegistroVentasNFT`.
+URL: `https://github.com/mcabanillassalas/RegistroVentasNFT.git`.
+
 Proyecto educativo de registro de ventas en Solana. Este repositorio reúne los dos proyectos originales del bootcamp:
 
 - **Backend:** programa on-chain en Rust y Anchor. Conserva las cuentas e instrucciones de ventas V1 y añade el modelo V2 de inventario, productos y ventas por cantidad.
@@ -14,6 +17,17 @@ El backend no es un servidor HTTP: una vez desplegado, sus instrucciones se ejec
 **Proyecto de partida:** el registro guiado administra negocios, clientes y ventas V1: crea registros y clientes, registra una venta por SKU activo y cliente, permite corregir el importe y devolver la venta. La versión original utilizada como punto de partida no implementaba la baja de clientes; esta función se añadió a este proyecto.
 
 **Estado actual y mejoras propias:** se conserva ese flujo V1 y se agregaron dos mejoras funcionales en backend y frontend: **Inventario V2**, con productos, existencias, ventas por cantidad, ajustes y devoluciones con reposición; y **baja de clientes**, condicionada a que no existan ventas V1 ni V2 activas. La instrucción V2 se encuentra en el programa actualizado de Devnet y se reportó una inicialización exitosa. Los demás recorridos deben validarse manualmente antes de considerarlos plenamente probados.
+
+## Objetivo del proyecto RegistroVentasNFT (Taller 3)
+
+Crear una colección de Metaplex Core y emitir reconocimientos NFT por hitos del registro de ventas. Al terminar podrás:
+
+* Distinguir un token fungible de un Asset de Core.
+* Identificar el propietario de un Asset, la autoridad de la colección y el pagador.
+* Separar los datos guardados en la cuenta del contenido cargado desde una URI.
+* Combinar una instrucción de Codama con una de Metaplex Core en una sola transacción.
+* Revisar los hitos ya emitidos y emitir un reconocimiento pendiente.
+* Consultar un Asset y registrar una medición de costo para compararla con el taller de cNFTs.
 
 ## Estructura
 
