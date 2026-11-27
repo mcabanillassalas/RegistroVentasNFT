@@ -1,8 +1,9 @@
-# RegistroVentasTokenSPL
+# RegistroVentasNFT
 
-Este repositorio corresponde a la versión integrada de los Talleres 1 y 2 y se
-llama `RegistroVentasTokenSPL`. Puede conservarse configurado con el remoto
-`origin` del proyecto base `mcabanillassalas/RegistroVentasAgent`.
+Este repositorio es una copia de `RegistroVentasTokenSPL` que se conserva como
+entrega del Taller 3. Mantiene las integraciones de los Talleres 1 y 2 y agrega
+reconocimientos NFT con Metaplex Core. Puede conservarse configurado con el
+remoto `origin` del proyecto base `mcabanillassalas/RegistroVentasAgent`.
 
 Proyecto educativo de registro de ventas en Solana. Este repositorio reúne los dos proyectos originales del bootcamp:
 
@@ -11,7 +12,7 @@ Proyecto educativo de registro de ventas en Solana. Este repositorio reúne los 
 
 El backend no es un servidor HTTP: una vez desplegado, sus instrucciones se ejecutan en Solana. El frontend se ejecuta en el navegador y se conecta al programa mediante un RPC.
 
-**Estado actual (26 de noviembre de 2026):** el programa está desplegado en **Solana Devnet** con el Program ID `4WhJ2JE9sAWfhojrb4UYTA72FuEAPoJXkLeoT3mAiArv`. Las capturas de build y deploy registran el despliegue nuevo. Los IDs anteriores `4dJoKhvY2XC6WpHv8b7RCHKsTfUpGpELiDjAjf4grcE3` y `sACWDfMgns6EKMENP9L9RqnYnY7aANZLU8xHWhaWG2k` corresponden a despliegues previos y no deben reutilizarse.
+**Estado actual (27 de noviembre de 2026):** el programa continúa desplegado en **Solana Devnet** con el Program ID `4WhJ2JE9sAWfhojrb4UYTA72FuEAPoJXkLeoT3mAiArv`. El Taller 3 agrega funcionalidades de frontend; conserva el backend, `declare_id!`, el IDL y el cliente Codama. Los IDs anteriores `4dJoKhvY2XC6WpHv8b7RCHKsTfUpGpELiDjAjf4grcE3` y `sACWDfMgns6EKMENP9L9RqnYnY7aANZLU8xHWhaWG2k` corresponden a despliegues previos y no deben reutilizarse.
 
 ## Antes y después de las mejoras
 
@@ -22,11 +23,12 @@ El backend no es un servidor HTTP: una vez desplegado, sus instrucciones se ejec
 ## Estructura
 
 ```text
-RegistroVentasTokenSPL/
+RegistroVentasNFT/
 ├── backend/   # Programa Anchor y cliente de Solana Playground
 ├── frontend/  # Aplicación React/Vite, IDL y cliente TypeScript
 ├── agent/     # Agente de consulta Devnet, solo lectura (Taller 1)
 ├── token/     # Proyecto de referencia SPL/Token-2022 (Taller 2)
+├── nft/       # Proyecto de referencia Metaplex Core (Taller 3)
 ├── .gitignore
 ├── mejoras-funcionales.md # Diseño y límites de las mejoras funcionales
 ├── flujograma.md # Pasos de despliegue del backend y conexión del frontend
@@ -35,7 +37,9 @@ RegistroVentasTokenSPL/
 ├── README.md
 ├── CHANGELOG.md # Historial de cambios del proyecto
 ├── evidencias_taller1/ # capturas y registro de validación del Taller 1
-└── evidencias_taller2.md # estado y comprobaciones del Taller 2
+├── evidencias_taller2.md # estado y comprobaciones del Taller 2
+├── evidencias_taller3/ # capturas de colección, emisión y wallet
+└── evidencias_taller3.md # estado y comprobaciones del Taller 3
 ```
 
 ## Evidencias
@@ -44,6 +48,13 @@ En la carpeta **evidencias_taller1** se conservan las capturas de build, deploy,
 registro y conversación del agente, además del archivo
 [agente-interaccion.md](./evidencias_taller1/agente-interaccion.md) con la salida
 de las pruebas y de las consultas realizadas.
+
+Las evidencias del Taller 2 están resumidas en
+[evidencias_taller2.md](./evidencias_taller2.md). Para el Taller 3, la carpeta
+[evidencias_taller3/](./evidencias_taller3) conserva capturas de la colección
+Core, la emisión de `Reconocimiento 1 compra` y la visualización del NFT en la
+wallet; el estado confirmado y las pruebas pendientes se detallan en
+[evidencias_taller3.md](./evidencias_taller3.md).
 
 ## Mejoras funcionales: inventario V2 y baja de clientes
 
@@ -90,6 +101,8 @@ Consulta las instrucciones específicas de cada parte:
 - [Guía de pruebas del frontend en Devnet](./frontend/docs/PRUEBAS-MANUALES.md)
 - [Agente: instalación, configuración y consultas de solo lectura](./agent/README.md)
 - [Historial de cambios](./CHANGELOG.md)
+- [Evidencias del Taller 2](./evidencias_taller2.md)
+- [Evidencias del Taller 3](./evidencias_taller3.md)
 
 ## Flujo general
 
@@ -104,7 +117,7 @@ El despliegue no se repite al cerrar o reiniciar el frontend. Para cambios futur
 Para desarrollo local del frontend, abre PowerShell:
 
 ```powershell
-cd D:\DevWayLearn\ProyectoTaller2\RegistroVentasTokenSPL\frontend
+cd D:\DevWayLearn\ProyectoTaller3\RegistroVentasNFT\frontend
 npm install
 npm run verificar
 npm run dev
@@ -184,7 +197,7 @@ para estudiar las operaciones SPL/Token-2022. No es necesario iniciarlo para
 usar el cashback integrado en el frontend principal:
 
 ```powershell
-cd D:\DevWayLearn\ProyectoTaller2\RegistroVentasTokenSPL\token
+cd D:\DevWayLearn\ProyectoTaller3\RegistroVentasNFT\token
 npm install
 npm run dev
 ```
@@ -223,9 +236,14 @@ npm run verificar
 npm run dev
 ```
 
-La validacion local paso con 17 pruebas y un caso Core de 845 bytes, dentro del
-limite de 1232 bytes. Las pruebas reales con una coleccion, Assets y wallet
-beneficiaria deben ejecutarse en Devnet; su estado se registra en
+La validación local pasó con 17 pruebas y un caso Core de 845 bytes, dentro del
+límite de 1232 bytes. Las capturas de Devnet registran la creación de la
+colección, una emisión de `Reconocimiento 1 compra` con un costo estimado de
+0.004086 SOL y la visualización del NFT en la wallet. La wallet muestra el
+aviso **Sin verificación**; esto confirma que el asset aparece en ella, no una
+verificación por una plataforma externa. Las capturas no conservan por sí
+solas las firmas de transacción ni acreditan la prueba completa de emisión
+automática junto con una venta. El detalle está en
 [evidencias_taller3.md](./evidencias_taller3.md).
 
 El backend está preparado para Solana Playground. `backend/src/lib.rs` conserva las instrucciones V1 y contiene la implementación V2. `backend/Cargo.toml` permite ejecutar pruebas locales, pero este directorio no es un workspace Anchor completo. El archivo `backend/tests/anchor.test.ts` sigue siendo una plantilla de clase que invoca `initialize`, instrucción que no pertenece a RegistroVentas; no lo uses como prueba de las operaciones V2.
@@ -253,7 +271,7 @@ No es necesario dejar un validador local de WSL ejecutándose para utilizar el d
 El repositorio ya tiene configurado `origin` con
 `https://github.com/mcabanillassalas/RegistroVentasAgent.git`. Comprueba la URL
 con `git remote -v`. Para publicar cambios desde la raíz
-`D:\DevWayLearn\ProyectoTaller2\RegistroVentasTokenSPL`, revisa `git status`,
+`D:\DevWayLearn\ProyectoTaller3\RegistroVentasNFT`, revisa `git status`,
 prepara solo los archivos del cambio, inspecciona el diff y luego crea y publica
 el commit con `git push`. No agregues `.env`, `.env.taller1`, claves, wallets ni
 archivos temporales.

@@ -68,28 +68,79 @@ Resultado:
 El script temporal usado para esta medicion fue eliminado y no quedo dentro
 del commit.
 
-## Evidencias reales pendientes
+## Evidencia Devnet adjunta
 
-Las siguientes comprobaciones requieren una wallet real y no pueden sustituirse
-por typecheck, pruebas o build:
+Las siguientes capturas muestran interacciones con la app configurada para
+Devnet. Se conservan en `evidencias_taller3/`.
 
-- direccion de la coleccion creada;
-- transaccion de creacion de la coleccion;
-- direccion de al menos un Asset;
-- transaccion de venta con reconocimiento del hito 1;
-- transaccion de venta del hito 3;
-- venta sin certificado donde no corresponda emitir;
-- devolucion y nueva llegada al hito sin certificado duplicado;
-- venta sin wallet de reconocimiento que conserve el flujo original;
-- emission manual de un pendiente;
-- costo estimado calculado antes y despues de emitir el pendiente;
-- captura de la vista Pendientes;
-- captura de la vista Emitidos;
-- captura del Asset en Explorer;
-- owner, coleccion, URI, atributos y estado congelado del Asset;
-- rechazo por certificado duplicado si se prueba;
-- resultado de cada prueba que ocurrio en validacion local, simulacion o
-  ejecucion on-chain.
+### Creación de la colección
+
+- [coleccion-nft-creada.png](./evidencias_taller3/coleccion-nft-creada.png):
+  muestra la vista Reconocimientos, la dirección de la colección y el aviso
+  `Colección creada`.
+- [coleccion-nft-creada-2.png](./evidencias_taller3/coleccion-nft-creada-2.png):
+  muestra la configuración guardada y la URI de metadata convertida a
+  `raw.githubusercontent.com`.
+
+![Colección creada](./evidencias_taller3/coleccion-nft-creada.png)
+
+### Emisión del reconocimiento y costo observado
+
+- [reconocimiento-1.png](./evidencias_taller3/reconocimiento-1.png): la app
+  muestra `Reconocimiento 1 compra emitido`, un costo estimado de
+  **0.004086 SOL** y el Asset en la lista Emitidos. La captura muestra también
+  a Ana Torroja todavía en Pendientes.
+- [recompensa.png](./evidencias_taller3/recompensa.png): captura del formulario
+  de venta con campos de wallet de cashback y de reconocimiento rellenados.
+  Es evidencia del formulario, pero no muestra un aviso de confirmación de esa
+  venta ni su firma; por sí sola no acredita que se ejecutara.
+
+![Reconocimiento emitido en la aplicación](./evidencias_taller3/reconocimiento-1.png)
+
+El importe `0.004086 SOL` es el costo estimado que muestra la aplicación tras
+comparar saldos antes y después; no es una tarifa fija ni una medición
+independiente de Explorer.
+
+### NFT visible en la wallet
+
+- [reconocimiento-1-nft.png](./evidencias_taller3/reconocimiento-1-nft.png):
+  muestra el reconocimiento en la wallet junto con el aviso `Sin verificación`.
+- [reconocimiento-1-nft-verificado.png](./evidencias_taller3/reconocimiento-1-nft-verificado.png):
+  muestra la ficha del NFT y su imagen en la wallet.
+
+Estas capturas confirman que el NFT se muestra en la wallet y que se carga su
+imagen. El aviso `Sin verificación` significa que la wallet no lo presenta
+como verificado; no debe describirse como una verificación externa de la
+colección.
+
+## Comprobaciones respaldadas y pendientes
+
+### Respaldadas por las capturas
+
+- La app confirmó la creación de una colección en Devnet.
+- La configuración guardada muestra la URI raw de metadata.
+- La app confirmó la emisión de `Reconocimiento 1 compra` y mostró un costo
+  estimado de 0.004086 SOL.
+- El Asset apareció en la lista Emitidos y en la wallet, con su imagen.
+- La wallet mostró expresamente el estado `Sin verificación`.
+
+### Pendientes de evidencia independiente o pruebas adicionales
+
+- Guardar las firmas y enlaces directos de Explorer para la creación de la
+  colección y la emisión del Asset.
+- Confirmar en Explorer los atributos on-chain, la colección, el owner y el
+  estado del plugin `PermanentFreezeDelegate`.
+- Capturar una venta confirmada que incluya `registrar_venta` y la creación
+  Core en la misma transacción; la captura `recompensa.png` solo muestra el
+  formulario antes de acreditar su envío.
+- Probar y documentar los hitos 3 y 5.
+- Probar una venta que no alcance un hito y una venta sin wallet de
+  reconocimiento.
+- Probar una devolución y volver a alcanzar el hito sin crear un Asset
+  duplicado.
+- Emitir un pendiente adicional y guardar su firma y medición.
+- Probar rechazos y anotar si ocurrieron en validación local, simulación o
+  ejecución on-chain.
 
 No deben incluirse en esta entrega:
 

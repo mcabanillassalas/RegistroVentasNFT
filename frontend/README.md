@@ -4,7 +4,7 @@
 
 Frontend educativo desarrollado con **TypeScript y React** para interactuar con el programa [Registro de Ventas con PDAs](https://github.com/WayLearnLatam/Registro-Ventas-Solana-PDA) en **Solana Devnet**.
 
-> **Versión de este monorepo:** este frontend conserva el flujo guiado V1, integra Inventario V2 y la baja confirmada de clientes, y añade la sección Cashback con Token-2022. Está configurado para el Program ID `4WhJ2JE9sAWfhojrb4UYTA72FuEAPoJXkLeoT3mAiArv`, desplegado en Devnet. El [README general](../README.md) explica el alcance integrado; el [flujograma](../flujograma.md) describe el despliegue y la sincronización de IDL y cliente.
+> **Versión de este monorepo:** este frontend conserva el flujo guiado V1, integra Inventario V2 y la baja confirmada de clientes, y añade Cashback con Token-2022 y Reconocimientos NFT con Metaplex Core. Está configurado para el Program ID `4WhJ2JE9sAWfhojrb4UYTA72FuEAPoJXkLeoT3mAiArv`, desplegado en Devnet. El [README general](../README.md) explica el alcance integrado; el [flujograma](../flujograma.md) describe el despliegue y la sincronización de IDL y cliente.
 
 Forma parte del **Solana Engineering Track: Advanced** de WayLearn. Aquí conectamos lo aprendido sobre cuentas, instrucciones y PDAs con una aplicación que se utiliza desde el navegador.
 
@@ -22,6 +22,7 @@ Puedes comenzar haciendo **Fork** de este repositorio. Hemos preparado un entorn
 - Dar de baja un cliente sin ventas activas, con confirmación; el programa rechaza la operación si existen ventas V1 o V2 pendientes.
 - Crear o reutilizar un mint Token-2022, configurar el porcentaje de cashback y consultar saldos públicos.
 - Registrar una venta con recompensa o devolverla recuperando los tokens disponibles mediante el delegado permanente.
+- Crear una colección Metaplex Core y emitir Assets de reconocimiento al alcanzar 1, 3 o 5 compras; consultar pendientes y emitidos.
 - Revisar solicitudes de firma, confirmaciones y errores de las transacciones.
 
 El recorrido del proyecto sigue esta relación:
@@ -31,6 +32,14 @@ El recorrido del proyecto sigue esta relación:
 Cada entidad tiene su propia cuenta. El frontend deriva sus direcciones y utiliza el cliente generado a partir del IDL para leer datos y construir instrucciones.
 
 > ℹ️ El importe de una venta es un dato del ejercicio: no cobra ni transfiere SOL. La venta con cashback transfiere tokens de recompensa en la misma transacción. La devolución puede recuperar esos tokens, pero no representa un reembolso de SOL ni una garantía de canje monetario.
+
+Los reconocimientos Core usan una colección y Assets en Devnet. Para una venta
+de prueba, introduce la wallet beneficiaria en el campo de reconocimiento y
+deja vacío el campo de cashback: esta versión ejecuta una ruta u otra, y no
+combina ambas recompensas en una misma transacción. La metadata debe ser un JSON
+público cuya propiedad `image` apunte a una URL HTTPS directa de la imagen. Las
+capturas y el estado de pruebas están en
+[evidencias_taller3.md](../evidencias_taller3.md).
 
 ## Antes de comenzar
 
@@ -149,6 +158,10 @@ Detén `npm run dev` antes de cambiar de modo y vuelve a iniciarlo al terminar.
 | `src/solana/cashback.ts` | Construye instrucciones puras de mint, ATA, transferencia y recuperación con Token-2022. |
 | `src/solana/lealtad.ts` | Combina las instrucciones del programa con cashback, storage y consultas de saldo. |
 | `src/components/Cashback.tsx` | Interfaz para crear/reutilizar el mint, fijar el porcentaje y consultar saldos. |
+| `src/solana/certificados.ts` | Hitos, lógica de pendientes, duplicados y normalización de la URL de metadata Core. |
+| `src/solana/certificadoCore.ts` | Builders de colección y Asset Core; conversión de sus instrucciones a web3.js. |
+| `src/solana/reconocimientos.ts` | Configuración local, emisión y combinación de venta con reconocimiento. |
+| `src/components/Certificados.tsx` | Interfaz de colección, pendientes y Assets emitidos. |
 | `src/config/interfaz.ts` | Título y valores iniciales para personalizar la demo. |
 | `idl.json` | IDL utilizado para generar el cliente del programa. |
 | `clients/js/src/generated/` | Código generado con Codama; no se modifica a mano. |

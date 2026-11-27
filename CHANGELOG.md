@@ -1,8 +1,24 @@
 # Changelog
 
-Historial acumulado de los cambios principales de
-`RegistroVentasTokenSPL`, derivado de `RegistroVentasAgent`.
+Historial acumulado de los cambios principales de `RegistroVentasNFT`, copia
+de `RegistroVentasTokenSPL` y derivado originalmente de `RegistroVentasAgent`.
 No incluye claves, configuraciones privadas ni datos del archivo `.env.taller1`.
+
+## 2026-11-27 — Evidencias de Metaplex Core (Taller 3)
+
+- Se actualizaron `README.md` y `evidencias_taller3.md` para reflejar las
+  capturas reales añadidas a `evidencias_taller3/`.
+- Las capturas muestran la colección Core creada en Devnet y la URI raw de
+  metadata configurada.
+- La aplicación muestra la emisión de `Reconocimiento 1 compra` y un costo
+  estimado de 0.004086 SOL.
+- La wallet muestra el NFT y su imagen; también presenta el aviso `Sin
+  verificación`, por lo que la evidencia no se describe como una verificación
+  externa.
+- Las firmas y enlaces directos de Explorer, los hitos 3 y 5, y la prueba de
+  venta más Asset en una sola transacción siguen pendientes de evidencia
+  adicional.
+- No se modificaron el backend, el Program ID ni `declare_id!`.
 
 ## 2026-11-26 — Integración del Taller 2 de cashback
 
